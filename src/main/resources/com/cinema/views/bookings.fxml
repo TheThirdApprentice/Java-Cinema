@@ -1,0 +1,72 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<?import javafx.scene.control.*?>
+<?import javafx.scene.layout.*?>
+
+<AnchorPane xmlns="http://javafx.com/javafx" xmlns:fx="http://javafx.com/fxml"
+            fx:controller="com.cinema.controllers.BookingsController"
+            prefHeight="700.0" prefWidth="1100.0" style="-fx-background-color: #f5f5f5;">
+
+    <VBox spacing="20" AnchorPane.topAnchor="20" AnchorPane.leftAnchor="20"
+          AnchorPane.rightAnchor="20" AnchorPane.bottomAnchor="20">
+
+        <!-- Title -->
+        <Label text="Bookings Management" style="-fx-font-size: 32px; -fx-font-weight: bold; -fx-text-fill: #533483;"/>
+
+        <!-- Form -->
+        <GridPane hgap="15" vgap="15" style="-fx-background-color: white; -fx-padding: 20; -fx-background-radius: 10;">
+            <Label text="Showtime:" GridPane.columnIndex="0" GridPane.rowIndex="0" style="-fx-font-weight: bold;"/>
+            <ComboBox fx:id="showtimeComboBox" GridPane.columnIndex="1" GridPane.rowIndex="0"
+                      prefWidth="400" GridPane.columnSpan="3"/>
+
+            <Label text="Customer Name:" GridPane.columnIndex="0" GridPane.rowIndex="1" style="-fx-font-weight: bold;"/>
+            <TextField fx:id="customerNameField" GridPane.columnIndex="1" GridPane.rowIndex="1" prefWidth="200"/>
+
+            <Label text="Email:" GridPane.columnIndex="2" GridPane.rowIndex="1" style="-fx-font-weight: bold;"/>
+            <TextField fx:id="emailField" GridPane.columnIndex="3" GridPane.rowIndex="1" prefWidth="200"/>
+
+            <Label text="Phone:" GridPane.columnIndex="0" GridPane.rowIndex="2" style="-fx-font-weight: bold;"/>
+            <TextField fx:id="phoneField" GridPane.columnIndex="1" GridPane.rowIndex="2" prefWidth="200"/>
+
+            <Label text="Seats:" GridPane.columnIndex="2" GridPane.rowIndex="2" style="-fx-font-weight: bold;"/>
+            <TextField fx:id="seatsField" GridPane.columnIndex="3" GridPane.rowIndex="2" prefWidth="100"/>
+
+            <Label fx:id="totalPriceLabel" text="Total: 0.00 MAD" GridPane.columnIndex="1" GridPane.rowIndex="3"
+                   style="-fx-font-size: 18px; -fx-font-weight: bold; -fx-text-fill: #28a745;"/>
+        </GridPane>
+
+        <!-- Buttons -->
+        <HBox spacing="15">
+            <Button text="Create Booking" onAction="#addBooking"
+                    style="-fx-background-color: #28a745; -fx-text-fill: white; -fx-font-size: 14px; -fx-padding: 10 25;"/>
+            <Button text="Update Booking" onAction="#updateBooking"
+                    style="-fx-background-color: #ffc107; -fx-text-fill: white; -fx-font-size: 14px; -fx-padding: 10 25;"/>
+            <Button text="Cancel Booking" onAction="#deleteBooking"
+                    style="-fx-background-color: #dc3545; -fx-text-fill: white; -fx-font-size: 14px; -fx-padding: 10 25;"/>
+            <Button text="Clear" onAction="#clearFields"
+                    style="-fx-background-color: #6c757d; -fx-text-fill: white; -fx-font-size: 14px; -fx-padding: 10 25;"/>
+        </HBox>
+
+        <!-- Message Label -->
+        <Label fx:id="messageLabel" style="-fx-font-size: 14px;"/>
+
+        <!-- Table -->
+        <TableView fx:id="bookingsTable" prefHeight="300" VBox.vgrow="ALWAYS">
+            <columns>
+                <TableColumn fx:id="bookingIdColumn" text="ID" prefWidth="50"/>
+                <TableColumn fx:id="movieTitleColumn" text="Movie" prefWidth="200"/>
+                <TableColumn fx:id="showDateTimeColumn" text="Show Date/Time" prefWidth="180"/>
+                <TableColumn fx:id="customerNameColumn" text="Customer" prefWidth="150"/>
+                <TableColumn fx:id="emailColumn" text="Email" prefWidth="150"/>
+                <TableColumn fx:id="phoneColumn" text="Phone" prefWidth="120"/>
+                <TableColumn fx:id="seatsColumn" text="Seats" prefWidth="70"/>
+                <TableColumn fx:id="totalColumn" text="Total" prefWidth="100"/>
+            </columns>
+        </TableView>
+
+        <!-- Back Button -->
+        <Button text="Back to Main" onAction="#goBack"
+                style="-fx-background-color: #0f3460; -fx-text-fill: white; -fx-font-size: 14px; -fx-padding: 10 30;"/>
+    </VBox>
+
+</AnchorPane>
